@@ -1,16 +1,37 @@
-# SiPegawai – Sistem Kepegawaian dan Proyek
+ SiPegawai – Sistem Kepegawaian dan Proyek
 
-Aplikasi web sederhana untuk mengelola data pegawai, departemen, struktur organisasi, proyek, penugasan, dan penyesuaian gaji. Project ini dibuat menggunakan PHP dan MySQL, dengan skrip Python untuk membantu pengujian query.
+ 1. Tentang Project
 
-## Teknologi
+SiPegawai merupakan aplikasi web sederhana untuk mengelola data pegawai, departemen, struktur organisasi, proyek, penugasan, dan penyesuaian gaji.
+
+Project ini dibuat menggunakan PHP dan MySQL, dengan skrip Python untuk membantu pengujian query. Aplikasi dikembangkan sebagai bagian dari tugas kelompok dan telah berhasil dijalankan serta didemonstrasikan.
+
+ 2. Tujuan Project
+
+Tujuan pembuatan aplikasi SiPegawai adalah membantu proses pengelolaan informasi kepegawaian dan proyek agar lebih terstruktur, efektif, dan mudah dikelola melalui aplikasi berbasis web.
+
+ 3. Teknologi yang Digunakan
+
 - PHP
 - MySQL / MariaDB
 - Python (pengujian query dengan `mysql-connector-python`)
-- Bootstrap (tampilan antarmuka)
+- Bootstrap
+- XAMPP sebagai lingkungan server lokal
 
-## Struktur Folder
+ 4. Fitur Utama
+
+- Menampilkan struktur organisasi.
+- Mengelola data pegawai.
+- Menampilkan statistik gaji per departemen.
+- Mengelola proyek dan penugasan pegawai.
+- Menampilkan ringkasan jumlah proyek dan jam kerja.
+- Melakukan pratinjau serta proses penyesuaian gaji massal.
+- Menjalankan pengujian query SQL untuk soal 5a–5j.
+
+ 5. Struktur Folder
+
 ```text
-sipegawai/
+SiPegawai/
 ├── app/
 │   └── models.php
 ├── config/
@@ -26,53 +47,80 @@ sipegawai/
 └── README.md
 ```
 
-## Fitur Utama
-- Menampilkan struktur organisasi.
-- Mengelola data pegawai.
-- Menampilkan statistik gaji per departemen.
-- Mengelola proyek dan penugasan pegawai.
-- Menampilkan ringkasan jumlah proyek dan jam kerja.
-- Melakukan pratinjau serta proses penyesuaian gaji massal.
-- Menjalankan pengujian query SQL untuk soal 5a–5j.
+ 6. Persiapan Database
 
-## Persiapan Database
 1. Jalankan MySQL atau MariaDB, misalnya melalui XAMPP.
-2. Buka phpMyAdmin.
-3. Impor `database/01_schema_dan_data.sql`.
-4. Impor `database/02_tambahan.sql`.
+2. Buka phpMyAdmin melalui browser.
+3. Impor file `database/01_schema_dan_data.sql`.
+4. Impor file `database/02_tambahan.sql`.
 
-> **Catatan penting:** File `01_schema_dan_data.sql` pada project ini memberi keterangan bahwa skema dan data awal merupakan rekonstruksi. Cocokkan kembali dengan dokumen latihan atau ketentuan tugas kelompok sebelum digunakan sebagai versi final.
+> Catatan penting: File `01_schema_dan_data.sql` pada project ini memberi keterangan bahwa skema dan data awal merupakan rekonstruksi. Cocokkan kembali dengan dokumen latihan atau ketentuan tugas kelompok sebelum digunakan sebagai versi final.
 
-## Konfigurasi Koneksi
-Pengaturan koneksi berada di `config/config.php`. Secara default aplikasi menggunakan:
+ 7. Konfigurasi Koneksi Database
+
+Pengaturan koneksi database berada di `config/config.php`.
+
+Secara default aplikasi menggunakan:
+
 - Host: `127.0.0.1`
 - Database: `db_kepegawaian`
 - Username: `root`
 - Password: kosong
 
-Kredensial dapat diubah melalui environment variable `DB_HOST`, `DB_USER`, dan `DB_PASS`. Jangan memasukkan password asli atau kredensial pribadi ke repository publik.
+Kredensial dapat diubah melalui environment variable `DB_HOST`, `DB_USER`, dan `DB_PASS`.
 
-## Menjalankan Aplikasi
-Dari folder project, jalankan:
+> Jangan memasukkan password asli atau kredensial pribadi ke repository publik.
+
+ 8. Cara Menjalankan Aplikasi
+
+Dari folder project, jalankan perintah berikut:
+
 ```bash
 php -S localhost:8000 -t public
 ```
-Kemudian buka `http://localhost:8000` di browser.
 
-Jika menggunakan XAMPP, pastikan Apache dan MySQL berjalan dan sesuaikan lokasi folder project dengan konfigurasi server lokal.
+Kemudian buka browser dan akses:
 
-## Menjalankan Pengujian Query
-Pasang dependensi Python:
+```text
+http://localhost:8000
+```
+
+Jika menggunakan XAMPP, pastikan Apache dan MySQL berjalan serta sesuaikan lokasi folder project dengan konfigurasi server lokal.
+
+ 9. Menjalankan Pengujian Query
+
+Pasang dependensi Python terlebih dahulu:
+
 ```bash
 pip install mysql-connector-python
 ```
 
 Kemudian jalankan:
+
 ```bash
 python tools/cek_query.py
 ```
 
-Skrip juga menyediakan opsi `--reset` untuk mengimpor ulang skema/data dan menjalankan skenario kenaikan gaji pengujian. **Perhatian:** opsi ini menghapus dan membuat ulang tabel sesuai skrip SQL, sehingga jangan dijalankan pada database yang berisi data penting.
+Skrip juga menyediakan opsi `--reset` untuk mengimpor ulang skema/data dan menjalankan skenario kenaikan gaji pengujian.
 
-## Catatan
-Project ini disiapkan untuk kebutuhan pembelajaran/praktikum. Periksa kembali kesesuaian skema, data contoh, dan skenario pengujian dengan instruksi tugas sebelum dipublikasikan atau didemonstrasikan.
+> Perhatian: Opsi `--reset` menghapus dan membuat ulang tabel sesuai skrip SQL. Jangan jalankan pada database yang berisi data penting.
+
+ 10. Video Demonstrasi
+
+Aplikasi SiPegawai telah berhasil dijalankan dan didemonstrasikan melalui video.
+
+Video demonstrasi dapat dilihat melalui tautan YouTube berikut:
+(https://youtu.be/upBNZjmXjtw)
+
+ 11. Anggota Kelompok
+
+Project SiPegawai dikerjakan oleh:
+
+| No. | Nama Anggota | NIM |
+|  1  | Jesica Salsa Nur Ramadhani | 25091397040 |
+|  2  | Naila Husna Sabilah | 25091397044 |
+|  3  | Gerald Bimo | 25091397066 |
+
+ 12. Catatan
+
+Project SiPegawai dibuat untuk kebutuhan pembelajaran dan tugas kelompok. Aplikasi ini telah berhasil dijalankan dan didemonstrasikan.
